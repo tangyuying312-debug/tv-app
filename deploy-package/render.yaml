@@ -1,0 +1,14 @@
+# Render Blueprint（Render 平台一键部署配置）
+# 使用方式：Render → New + → Blueprint → 粘贴你的公开仓库 URL
+# 平台会自动按此文件创建 Web Service 并启动
+services:
+  - type: web
+    name: tv-random-picker
+    runtime: node
+    plan: free
+    buildCommand: ""
+    startCommand: node server.js
+    healthCheckPath: /healthz
+    envVars:
+      - key: PORT
+        value: 10000
