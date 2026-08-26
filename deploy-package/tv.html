@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>随机电视剧挑选器</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme:{
+        extend:{
+          colors:{
+            cinema:{
+              bg:"#141210",
+              card:"#1f1c19",
+              accent:"#d4a048"
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:#141210; color:#f0ece6; }
+    .fade-in { animation: fadeIn 0.4s ease; }
+    @keyframes fadeIn { from {opacity:0;transform:translateY(8px);} to {opacity:1;transform:none;} }
+  </style>
+</head>
+<body class="min-h-screen">
+<div id="app" class="max-w-6xl mx-auto px-4 py-6">
+
+  <!-- 密码弹窗 -->
+  <div id="pwdModal" class="fixed inset-0 bg-black/80 flex items-center justify-center z-50 hidden">
+    <div class="bg-cinema-card p-6 rounded-xl w-max-w-sm w-full">
+      <h3 class="text-cinema-accent text-xl mb-4">后台管理验证</h3>
+      <input id="adminPwdInput" type="password" placeholder="请输入管理密码" class="w-full bg-cinema-bg border border-gray-600 rounded px-3 py-2 mb-4"/>
+      <div class="flex gap-3">
+        <button onclick="closePwdModal()" class="flex-1 py-2 rounded bg-gray-700 hover:bg-gray-600">取消</button>
+        <button onclick="checkAdminPwd()" class="flex-1 py-2 rounded bg-cinema-accent text-black font-medium hover:opacity-90">确认进入</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 前台视图 -->
+  <div id="viewFront">
+    <div class="flex justify-between items-center mb-6">
+      <h1 class="text-2xl md:text-3xl text-cinema-accent font-semibold">🎬 随机电视剧挑选器</h1>
+      <div class="flex items-center gap-3">
+        <span id="syncStatus" class="text-xs px-2 py-1 rounded bg-gray-700 text-gray-400">连接中…</span>
+        <button onclick="openPwdModal()" class="text-sm px-3 py-1 rounded border border-cinema-accent text-cinema-accent hover:bg-cinema-accent hover:text-black">进入后台</button>
+      </div>
+    </div>
+
+    <!-- 筛选 -->
+    <div class="bg-cinema-card p-4 rounded-xl mb-6">
+      <div class="mb-3">
+        <div class="text-sm text-gray-300 mb-2">地区筛选</div>
+        <div id="areaFilterWrap" class="flex flex-wrap gap-2"></div>
+      </div>
+      <div>
+        <div class="text-sm text-gray-300 mb-2">题材筛选</div>
+        <div id="tagFilterWrap" class="flex flex-wrap gap-2"></div>
+      </div>
+      <div class="mt-3 text-sm text-gray-400">当前片库可抽取：<span id="poolCount">0</span> 部</div>
+    </div>
+
+    <div class="text-center my-8">
+      <button id="randBtn" onclick="doRandom()" class="px-8 py-4 text-lg rounded-xl bg-cinema-accent text-black font-bold hover:opacity-90 transition">🎲 随机抽一部电视剧</button>
+    </div>
+
+    <div id="resultCard" class="bg-cinema-card rounded-xl p-5 hidden fade-in">
+      <div class="flex flex-col md:flex-row gap-4">
+        <div id="posterBox" class="w-32 h-44 bg-gray-700 rounded flex-shrink-0 overflow-hidden"></div>
+        <div class="flex-1">
+          <h2 id="resName" class="text-xl text-cinema-accent font-semibold"></h2>
+          <div class="text-sm text-gray-300 mt-1"><span id="resMeta"></span></div>
+          <div id="resTags" class="flex flex-wrap gap-1 mt-2"></div>
+          <p id="resDesc" class="mt-3 text-gray-200 text-sm leading-relaxed"></p>
+          <div class="mt-4 flex gap-3">
+            <button onclick="doRandom()" class="px-3 py-1 rounded bg-cinema-accent text-black text-sm hover:opacity-90">换一部</button>
+            <button id="favBtn" onclick="toggleFav()" class="px-3 py-1 rounded border border-gray-500 text-sm hover:bg-gray-700">❤️ 收藏</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-8 bg-cinema-card p-4 rounded-xl">
+      <h3 class="text-cinema-accent mb-3">我的收藏</h3>
+      <div id="favList" class="text-sm text-gray-300"></div>
+    </div>
+  </div>
+
+  <!-- 后台视图 -->
+  <div id="viewAdmin" class="hidden">
+    <div class="flex justify-between items-center mb-6">
+      <h1 class="text-2xl text-cinema-accent font-semibold">⚙️ 剧集管理后台</h1>
+      <button onclick="goFront()" class="px-3 py-1 rounded border border-cinema-accent text-cinema-accent hover:bg-cinema-accent hover:text-black text-sm">返回前台</button>
+    </div>
+
+    <!-- 添加/编辑表单 -->
+    <div class="bg-cinema-card p-5 rounded-xl mb-6">
+      <h3 class="text-cinema-accent mb-4">新增 / 编辑剧集</h3>
+      <input type="hidden" id="editIndex" value="-1"/>
+      <div class="grid md:grid-cols-2 gap-4">
+        <div>
+          <label class="text-sm text-gray-300">剧名</label>
+          <input id="fName" class="w-full bg-cinema-bg border border-gray-600 rounded px-3 py-2 mt-1"/>
+        </div>
+        <div>
+          <label class="text-sm text-gray-300">年份</label>
+          <input id="fYear" type="number" class="w-full bg-cinema-bg border border-gray-600 rounded px-3 py-2 mt-1"/>
+        </div>
+        <div>
+          <label class="text-sm text-gray-300">地区（国产/美剧/韩剧/日剧/短剧/港剧/欧剧/华语）</label>
+          <input id="fArea" class="w-full bg-cinema-bg border border-gray-600 rounded px-3 py-2 mt-1"/>
+        </div>
+        <div>
+          <label class="text-sm text-gray-300">题材，逗号分隔（悬疑,古装,喜剧）</label>
+          <input id="fTags" class="w-full bg-cinema-bg border border-gray-600 rounded px-3 py-2 mt-1"/>
+        </div>
+        <div class="md:col-span-2">
+          <label class="text-sm text-gray-300">海报链接（选填）</label>
+          <input id="fPoster" class="w-full bg-cinema-bg border border-gray-600 rounded px-3 py-2 mt-1"/>
+        </div>
+        <div class="md:col-span-2">
+          <label class="text-sm text-gray-300">剧情简介</label>
+          <textarea id="fDesc" rows="3" class="w-full bg-cinema-bg border border-gray-600 rounded px-3 py-2 mt-1"></textarea>
+        </div>
+      </div>
+      <div class="flex gap-3 mt-4">
+        <button onclick="saveForm()" class="px-4 py-2 rounded bg-cinema-accent text-black hover:opacity-90">保存剧集</button>
+        <button onclick="resetForm()" class="px-4 py-2 rounded bg-gray-700 hover:bg-gray-600">重置表单</button>
+      </div>
+    </div>
+
+    <!-- 批量导入导出 -->
+    <div class="bg-cinema-card p-5 rounded-xl mb-6">
+      <h3 class="text-cinema-accent mb-3">批量操作</h3>
+      <div class="mb-3">
+        <label class="text-sm text-gray-300 block mb-1">粘贴JSON数组批量导入</label>
+        <textarea id="importJson" rows="4" class="w-full bg-cinema-bg border border-gray-600 rounded px-3 py-2"></textarea>
+        <div class="flex gap-2 mt-2">
+          <button onclick="batchImport()" class="px-3 py-1 rounded bg-cinema-accent text-black text-sm hover:opacity-90">执行导入</button>
+          <button onclick="exportJson()" class="px-3 py-1 rounded bg-gray-700 text-sm hover:bg-gray-600">导出全部JSON备份</button>
+        </div>
+      </div>
+      <div>
+        <button onclick="confirmClearAll()" class="px-3 py-1 rounded bg-red-700 text-sm hover:bg-red-600">⚠️ 清空全部片库（不可恢复）</button>
+      </div>
+    </div>
+
+    <!-- 片库表格 -->
+    <div class="bg-cinema-card p-5 rounded-xl overflow-x-auto">
+      <h3 class="text-cinema-accent mb-3">全部片库列表</h3>
+      <table class="w-full text-sm">
+        <thead>
+          <tr class="border-b border-gray-700">
+            <th class="text-left py-2 pr-2">剧名</th>
+            <th class="text-left py-2 pr-2">年份</th>
+            <th class="text-left py-2 pr-2">地区</th>
+            <th class="text-left py-2">操作</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ========== 配置 ==========
+const ADMIN_PASSWORD = "123456";
+const STORAGE_KEY = "tvRandomDb";
+const FAV_KEY = "tvRandomFav";
+const RECENT_KEY = "tvRandomRecent";
+const MAX_RECENT = 5;
+
+// ========== 共享服务端同步 ==========
+// 通过 node server.js 启动后，数据统一存到服务器的 db.json，所有浏览器/设备共享同一份数据。
+// 若直接用浏览器打开本文件（file:// 协议），自动降级为仅本浏览器 localStorage（不影响原有功能）。
+const API_BASE = ""; // 前后端同源部署留空即可；跨域名部署时填完整地址，如 "http://192.168.1.10:3000"
+let serverReady = false;
+
+function apiUrl(){ return (API_BASE || "") + "/api/movies"; }
+
+async function tryLoadServer(){
+  try{
+    const res = await fetch(apiUrl(), {method:"GET"});
+    if(!res.ok) return null;
+    const data = await res.json();
+    return Array.isArray(data) ? data : null;
+  }catch(e){ return null; }
+}
+async function pushToServer(arr){
+  try{
+    const res = await fetch(apiUrl(), {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify(arr)});
+    return res.ok;
+  }catch(e){ return false; }
+}
+function setSyncStatus(){
+  const el = document.getElementById("syncStatus");
+  if(!el) return;
+  el.innerText = serverReady ? "● 已连接共享服务端" : "○ 本地模式（仅本浏览器）";
+  el.className = "text-xs px-2 py-1 rounded " + (serverReady ? "bg-green-800 text-green-200" : "bg-gray-700 text-gray-400");
+}
+
+// 默认片库
+const defaultDb = [
+  {name:"漫长的季节",year:2023,area:"国产",tags:["悬疑","家庭"],desc:"东北小城跨越多年的谜案故事。",poster:""},
+  {name:"请回答1988",year:2015,area:"韩剧",tags:["爱情","家庭","喜剧"],desc:"双门洞五个家庭温暖的青春回忆。",poster:""},
+  {name:"绝命毒师",year:2008,area:"美剧",tags:["犯罪","剧情"],desc:"普通化学老师走向毒枭的蜕变。",poster:""},
+  {name:"非自然死亡",year:2018,area:"日剧",tags:["悬疑","医疗"],desc:"法医解剖揭开非正常死亡背后真相。",poster:""},
+  {name:"狂飙",year:2023,area:"国产",tags:["犯罪","扫黑"],desc:"扫黑背景下二十年正邪较量。",poster:""},
+  {name:"老友记",year:1994,area:"美剧",tags:["喜剧","爱情"],desc:"六个好友在纽约的生活日常。",poster:""},
+  {name:"隐秘的角落",year:2020,area:"国产",tags:["悬疑","犯罪"],desc:"少年宫拍摄无意拍到一桩谋杀。",poster:""},
+  {name:"黑暗荣耀",year:2022,area:"韩剧",tags:["复仇","剧情"],desc:"遭受校园暴力的女主多年后展开复仇。",poster:""}
+];
+
+// 全局状态
+let db = [];
+let favSet = new Set();
+let recentList = [];
+let currentResult = null;
+let filterAreaAll = ["国产","美剧","韩剧","日剧","短剧","港剧","欧剧","华语"];
+let filterTagAll = ["悬疑","都市","古装","喜剧","科幻","爱情","犯罪","家庭","医疗","复仇","剧情","动作","惊悚","战争","西部","动画","奇幻","冒险","音乐","传记","历史","青春","温情"];
+let selectedArea = new Set(filterAreaAll);
+let selectedTag = new Set(filterTagAll);
+
+// 存储
+async function loadDb(){
+  // 优先从服务端拉取（多端共享同一份数据）
+  const serverDb = await tryLoadServer();
+  if(serverDb){ db = serverDb; serverReady = true; }
+  else{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    db = raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(defaultDb));
+  }
+  const favRaw = localStorage.getItem(FAV_KEY);
+  if(favRaw) favSet = new Set(JSON.parse(favRaw));
+  const recRaw = localStorage.getItem(RECENT_KEY);
+  if(recRaw) recentList = JSON.parse(recRaw);
+  setSyncStatus();
+}
+function saveDb(){
+  // 本地缓存兜底 + 同步到服务端（其他浏览器/设备读取同一数据源即可看到最新内容）
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+  if(serverReady) pushToServer(db);
+}
+
+// 定时从服务端拉取最新数据：前台无需手动刷新即可看到后台新增/修改的内容
+setInterval(async ()=>{
+  if(!serverReady) return;
+  const frontVisible = !document.getElementById("viewFront").classList.contains("hidden");
+  if(frontVisible){
+    const fresh = await tryLoadServer();
+    if(fresh){
+      db = fresh;
+      renderFilters(); calcPoolCount(); renderFavList();
+    }
+  }
+}, 15000);
+function saveFav(){ localStorage.setItem(FAV_KEY, JSON.stringify([...favSet])); }
+function saveRecent(){ localStorage.setItem(RECENT_KEY, JSON.stringify(recentList)); }
+
+// 视图切换
+function openPwdModal(){ document.getElementById("pwdModal").classList.remove("hidden"); document.getElementById("adminPwdInput").value=""; }
+function closePwdModal(){ document.getElementById("pwdModal").classList.add("hidden"); }
+function checkAdminPwd(){
+  const input = document.getElementById("adminPwdInput").value.trim();
+  if(input === ADMIN_PASSWORD){
+    closePwdModal();
+    document.getElementById("viewFront").classList.add("hidden");
+    document.getElementById("viewAdmin").classList.remove("hidden");
+    renderAdminTable();
+  }else alert("密码错误");
+}
+function goFront(){
+  document.getElementById("viewAdmin").classList.add("hidden");
+  document.getElementById("viewFront").classList.remove("hidden");
+  renderFilters(); renderFavList(); calcPoolCount();
+}
+
+// 筛选渲染
+function renderFilters(){
+  const areaWrap = document.getElementById("areaFilterWrap");
+  areaWrap.innerHTML = "";
+  filterAreaAll.forEach(a=>{
+    const btn = document.createElement("button");
+    btn.className = "px-2 py-1 rounded text-sm " + (selectedArea.has(a)?"bg-cinema-accent text-black":"bg-gray-700 hover:bg-gray-600");
+    btn.textContent = a;
+    btn.onclick=()=>{
+      if(selectedArea.has(a)) selectedArea.delete(a); else selectedArea.add(a);
+      renderFilters(); calcPoolCount();
+    };
+    areaWrap.appendChild(btn);
+  });
+
+  const tagWrap = document.getElementById("tagFilterWrap");
+  tagWrap.innerHTML = "";
+  filterTagAll.forEach(t=>{
+    const btn = document.createElement("button");
+    btn.className = "px-2 py-1 rounded text-sm " + (selectedTag.has(t)?"bg-cinema-accent text-black":"bg-gray-700 hover:bg-gray-600");
+    btn.textContent = t;
+    btn.onclick=()=>{
+      if(selectedTag.has(t)) selectedTag.delete(t); else selectedTag.add(t);
+      renderFilters(); calcPoolCount();
+    };
+    tagWrap.appendChild(btn);
+  });
+}
+
+function getPool(){
+  return db.filter(item=>{
+    if(!selectedArea.has(item.area)) return false;
+    const hitTag = item.tags.some(t=>selectedTag.has(t));
+    return hitTag;
+  });
+}
+function calcPoolCount(){ document.getElementById("poolCount").innerText = getPool().length; }
+
+// 随机抽取
+function doRandom(){
+  const pool = getPool();
+  if(pool.length===0){ alert("没有符合筛选条件的剧集"); return; }
+  let candidates = pool.filter(x=>!recentList.includes(x.name));
+  if(candidates.length===0) candidates = pool;
+  const pick = candidates[Math.floor(Math.random()*candidates.length)];
+  currentResult = pick;
+
+  recentList.unshift(pick.name);
+  while(recentList.length>MAX_RECENT) recentList.pop();
+  saveRecent();
+
+  const card = document.getElementById("resultCard");
+  card.classList.remove("hidden");
+  card.classList.remove("fade-in"); void card.offsetWidth; card.classList.add("fade-in");
+
+  document.getElementById("resName").innerText = pick.name;
+  document.getElementById("resMeta").innerText = `${pick.year} · ${pick.area}`;
+  document.getElementById("resDesc").innerText = pick.desc||"暂无简介";
+  const tagBox = document.getElementById("resTags");
+  tagBox.innerHTML = "";
+  pick.tags.forEach(t=>{
+    const span = document.createElement("span");
+    span.className = "px-2 py-0.5 rounded bg-gray-700 text-xs"; span.innerText = t;
+    tagBox.appendChild(span);
+  });
+  const posterBox = document.getElementById("posterBox");
+  posterBox.innerHTML = "";
+  if(pick.poster){
+    const img = new Image(); img.src = pick.poster; img.className="w-full h-full object-cover";
+    posterBox.appendChild(img);
+  }
+  updateFavBtn();
+}
+function updateFavBtn(){
+  const btn = document.getElementById("favBtn");
+  if(currentResult && favSet.has(currentResult.name)) btn.innerText = "❤️ 已收藏";
+  else btn.innerText = "🤍 收藏";
+}
+function toggleFav(){
+  if(!currentResult) return;
+  if(favSet.has(currentResult.name)) favSet.delete(currentResult.name);
+  else favSet.add(currentResult.name);
+  saveFav(); updateFavBtn(); renderFavList();
+}
+function renderFavList(){
+  const wrap = document.getElementById("favList");
+  wrap.innerHTML = "";
+  const favArr = db.filter(x=>favSet.has(x.name));
+  if(favArr.length===0){ wrap.innerText = "暂无收藏"; return; }
+  favArr.forEach(item=>{
+    const div = document.createElement("div");
+    div.className = "py-1 flex justify-between items-center border-b border-gray-700";
+    div.innerHTML = `<span>${item.name}（${item.year}）</span><button class="text-red-400 text-xs" onclick="removeFav('${item.name}')">移除</button>`;
+    wrap.appendChild(div);
+  });
+}
+function removeFav(name){ favSet.delete(name); saveFav(); renderFavList(); updateFavBtn(); }
+
+// 后台表单
+function resetForm(){
+  document.getElementById("editIndex").value = "-1";
+  document.getElementById("fName").value="";
+  document.getElementById("fYear").value="";
+  document.getElementById("fArea").value="";
+  document.getElementById("fTags").value="";
+  document.getElementById("fPoster").value="";
+  document.getElementById("fDesc").value="";
+}
+function saveForm(){
+  const idx = Number(document.getElementById("editIndex").value);
+  const name = document.getElementById("fName").value.trim();
+  const year = Number(document.getElementById("fYear").value.trim());
+  const area = document.getElementById("fArea").value.trim();
+  const tagStr = document.getElementById("fTags").value.trim();
+  const poster = document.getElementById("fPoster").value.trim();
+  const desc = document.getElementById("fDesc").value.trim();
+  if(!name || !area){ alert("剧名、地区不能为空"); return; }
+  const tags = tagStr.split(",").map(s=>s.trim()).filter(s=>s);
+  const obj = {name,year,area,tags,poster,desc};
+  if(idx>=0){ db[idx]=obj; }else{ db.push(obj); }
+  saveDb(); resetForm(); renderAdminTable(); renderFilters(); calcPoolCount();
+  alert("保存成功");
+}
+function renderAdminTable(){
+  const tb = document.getElementById("tableBody"); tb.innerHTML="";
+  db.forEach((item,idx)=>{
+    const tr = document.createElement("tr"); tr.className="border-b border-gray-800";
+    tr.innerHTML = `
+      <td class="py-2 pr-2">${item.name}</td>
+      <td class="py-2 pr-2">${item.year||"-"}</td>
+      <td class="py-2 pr-2">${item.area}</td>
+      <td class="py-2">
+        <button class="text-blue-400 text-xs mr-2" onclick="editRow(${idx})">编辑</button>
+        <button class="text-red-400 text-xs" onclick="delRow(${idx})">删除</button>
+      </td>`;
+    tb.appendChild(tr);
+  });
+}
+function editRow(idx){
+  const item = db[idx];
+  document.getElementById("editIndex").value = idx;
+  document.getElementById("fName").value = item.name;
+  document.getElementById("fYear").value = item.year;
+  document.getElementById("fArea").value = item.area;
+  document.getElementById("fTags").value = item.tags.join(",");
+  document.getElementById("fPoster").value = item.poster||"";
+  document.getElementById("fDesc").value = item.desc||"";
+}
+function delRow(idx){
+  if(!confirm("确定删除这条？")) return;
+  const name = db[idx].name;
+  favSet.delete(name); saveFav();
+  db.splice(idx,1); saveDb(); renderAdminTable(); renderFilters(); calcPoolCount();
+}
+
+// 批量导入导出
+function batchImport(){
+  const txt = document.getElementById("importJson").value.trim();
+  if(!txt) return;
+  try{
+    const arr = JSON.parse(txt);
+    if(!Array.isArray(arr)) throw 0;
+    arr.forEach(o=>{
+      if(o.name){
+        o.tags = Array.isArray(o.tags)? o.tags : [];
+        db.push(o);
+      }
+    });
+    saveDb(); renderAdminTable(); renderFilters(); calcPoolCount();
+    document.getElementById("importJson").value="";
+    alert(`导入 ${arr.length} 条完成`);
+  }catch(e){ alert("JSON解析失败，请检查格式"); }
+}
+function exportJson(){
+  const blob = new Blob([JSON.stringify(db,null,2)], {type:"application/json"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "tv-library-backup.json";
+  document.body.appendChild(a); a.click(); a.remove();
+}
+function confirmClearAll(){
+  if(!confirm("⚠️确定清空全部片库，无法恢复吗？")) return;
+  db = []; favSet.clear(); recentList = [];
+  saveDb(); saveFav(); saveRecent();
+  renderAdminTable(); renderFilters(); calcPoolCount(); alert("已清空");
+}
+
+// init
+(async function init(){
+  await loadDb();
+  renderFilters();
+  calcPoolCount();
+  renderFavList();
+})();
+</script>
+</body>
+</html>
