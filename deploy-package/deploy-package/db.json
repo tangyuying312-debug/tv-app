@@ -1,0 +1,831 @@
+[
+  {
+    "name": "漫长的季节",
+    "year": 2023,
+    "area": "国产",
+    "tags": [
+      "悬疑",
+      "家庭"
+    ],
+    "desc": "东北小城跨越多年的谜案故事。",
+    "poster": ""
+  },
+  {
+    "name": "请回答1988",
+    "year": 2015,
+    "area": "韩剧",
+    "tags": [
+      "爱情",
+      "家庭",
+      "喜剧"
+    ],
+    "desc": "双门洞五个家庭温暖的青春回忆。",
+    "poster": ""
+  },
+  {
+    "name": "绝命毒师",
+    "year": 2008,
+    "area": "美剧",
+    "tags": [
+      "犯罪",
+      "剧情"
+    ],
+    "desc": "普通化学老师走向毒枭的蜕变。",
+    "poster": ""
+  },
+  {
+    "name": "非自然死亡",
+    "year": 2018,
+    "area": "日剧",
+    "tags": [
+      "悬疑",
+      "医疗"
+    ],
+    "desc": "法医解剖揭开非正常死亡背后真相。",
+    "poster": ""
+  },
+  {
+    "name": "狂飙",
+    "year": 2023,
+    "area": "国产",
+    "tags": [
+      "犯罪",
+      "扫黑"
+    ],
+    "desc": "扫黑背景下二十年正邪较量。",
+    "poster": ""
+  },
+  {
+    "name": "老友记",
+    "year": 1994,
+    "area": "美剧",
+    "tags": [
+      "喜剧",
+      "爱情"
+    ],
+    "desc": "六个好友在纽约的生活日常。",
+    "poster": ""
+  },
+  {
+    "name": "隐秘的角落",
+    "year": 2020,
+    "area": "国产",
+    "tags": [
+      "悬疑",
+      "犯罪"
+    ],
+    "desc": "少年宫拍摄无意拍到一桩谋杀。",
+    "poster": ""
+  },
+  {
+    "name": "黑暗荣耀",
+    "year": 2022,
+    "area": "韩剧",
+    "tags": [
+      "复仇",
+      "剧情"
+    ],
+    "desc": "遭受校园暴力的女主多年后展开复仇。",
+    "poster": ""
+  },
+  {
+    "name": "长安的荔枝",
+    "year": 2025,
+    "area": "国产",
+    "tags": [
+      "古装",
+      "剧情"
+    ],
+    "desc": "唐代小吏李善德千里运鲜荔枝的孤注一掷。",
+    "poster": "https://aka.doubaocdn.com/s/MrCWxCRfcN"
+  },
+  {
+    "name": "缝纫机乐队",
+    "year": 2017,
+    "area": "国产",
+    "tags": [
+      "喜剧",
+      "音乐",
+      "剧情"
+    ],
+    "desc": "小镇青年组摇滚乐队追梦的热血故事。",
+    "poster": "https://aka.doubaocdn.com/s/1Y4hvVs91r"
+  },
+  {
+    "name": "吉祥如意",
+    "year": 2021,
+    "area": "国产",
+    "tags": [
+      "家庭",
+      "剧情"
+    ],
+    "desc": "大鹏返乡过年，意外记录下家庭聚散的真实影像。",
+    "poster": "https://aka.doubaocdn.com/s/Z6T5H3scn9"
+  },
+  {
+    "name": "保你平安",
+    "year": 2023,
+    "area": "国产",
+    "tags": [
+      "喜剧",
+      "犯罪"
+    ],
+    "desc": "墓地销售魏平安为逝者辟谣奔走，守护平安。",
+    "poster": "https://aka.doubaocdn.com/s/KTA3KmDmgi"
+  },
+  {
+    "name": "白夜行",
+    "year": 2011,
+    "area": "日剧",
+    "tags": [
+      "悬疑",
+      "爱情"
+    ],
+    "desc": "两个少年因命案羁绊，彼此在黑暗中行走的十九年。",
+    "poster": "https://aka.doubaocdn.com/s/XRWTBV4aUd"
+  },
+  {
+    "name": "指环王1/2/3",
+    "year": 2001,
+    "area": "美剧",
+    "tags": [
+      "奇幻",
+      "冒险",
+      "动作"
+    ],
+    "desc": "中土世界护戒小队对抗索伦魔君的三部曲史诗。",
+    "poster": "https://aka.doubaocdn.com/s/HlS6UmYXGH"
+  },
+  {
+    "name": "霍比特人",
+    "year": 2012,
+    "area": "美剧",
+    "tags": [
+      "奇幻",
+      "冒险"
+    ],
+    "desc": "比尔博踏上孤山夺回矮人宝藏的冒险前传。",
+    "poster": "https://aka.doubaocdn.com/s/aMK34Y4Wdr"
+  },
+  {
+    "name": "爱在黎明破晓前",
+    "year": 1995,
+    "area": "美剧",
+    "tags": [
+      "爱情",
+      "剧情"
+    ],
+    "desc": "火车上相遇的两人在维也纳共度一夜。",
+    "poster": "https://aka.doubaocdn.com/s/HdOOEO6Gxr"
+  },
+  {
+    "name": "爱在日落黄昏时",
+    "year": 2004,
+    "area": "美剧",
+    "tags": [
+      "爱情",
+      "剧情"
+    ],
+    "desc": "九年后重逢，巴黎黄昏里的长谈。",
+    "poster": "https://aka.doubaocdn.com/s/zYk7HOfbej"
+  },
+  {
+    "name": "爱在午夜降临前",
+    "year": 2013,
+    "area": "美剧",
+    "tags": [
+      "爱情",
+      "家庭"
+    ],
+    "desc": "又一个九年，婚姻与现实的深夜对话。",
+    "poster": "https://aka.doubaocdn.com/s/6Nrz60nTjG"
+  },
+  {
+    "name": "时空恋旅人",
+    "year": 2013,
+    "area": "欧剧",
+    "tags": [
+      "爱情",
+      "喜剧"
+    ],
+    "desc": "能穿越回过去的男人学会珍惜当下每一天。",
+    "poster": "https://aka.doubaocdn.com/s/7CRStvxHKl"
+  },
+  {
+    "name": "天若有情",
+    "year": 1990,
+    "area": "港剧",
+    "tags": [
+      "爱情",
+      "犯罪",
+      "剧情"
+    ],
+    "desc": "黑帮浪子与富家女的悲情之恋。",
+    "poster": "https://aka.doubaocdn.com/s/RIIN6qWPOH"
+  },
+  {
+    "name": "傲慢与偏见",
+    "year": 2005,
+    "area": "欧剧",
+    "tags": [
+      "爱情",
+      "剧情"
+    ],
+    "desc": "伊丽莎白与达西跨越傲慢与偏见的爱情。",
+    "poster": "https://aka.doubaocdn.com/s/GF9DLMrPq3"
+  },
+  {
+    "name": "情书",
+    "year": 1995,
+    "area": "日剧",
+    "tags": [
+      "爱情",
+      "青春"
+    ],
+    "desc": "同名同姓的来信，牵出一段纯白年代的爱恋。",
+    "poster": "https://aka.doubaocdn.com/s/46uARDqkTk"
+  },
+  {
+    "name": "人生一世",
+    "year": 2023,
+    "area": "欧剧",
+    "tags": [
+      "剧情"
+    ],
+    "desc": "阿尔卑斯山下一名孤独者平凡而倔强的一生。",
+    "poster": "https://aka.doubaocdn.com/s/1NXVwLUGDW"
+  },
+  {
+    "name": "闻香识女人",
+    "year": 1992,
+    "area": "美剧",
+    "tags": [
+      "剧情",
+      "温情"
+    ],
+    "desc": "盲眼退役中校与青年学生互相救赎。",
+    "poster": "https://aka.doubaocdn.com/s/FrrVz9KgkY"
+  },
+  {
+    "name": "愤怒的公牛",
+    "year": 1980,
+    "area": "美剧",
+    "tags": [
+      "传记",
+      "剧情"
+    ],
+    "desc": "拳王拉莫塔的成名与自我毁灭。",
+    "poster": "https://aka.doubaocdn.com/s/S2AmNmmMDo"
+  },
+  {
+    "name": "出租车司机",
+    "year": 1976,
+    "area": "美剧",
+    "tags": [
+      "犯罪",
+      "剧情"
+    ],
+    "desc": "越战老兵在纽约夜色中走向极端。",
+    "poster": "https://aka.doubaocdn.com/s/u1TjgIZ20R"
+  },
+  {
+    "name": "无人知晓",
+    "year": 2004,
+    "area": "日剧",
+    "tags": [
+      "家庭",
+      "剧情"
+    ],
+    "desc": "四个被母亲遗弃的孩子相依为命。",
+    "poster": "https://aka.doubaocdn.com/s/FF2bI0NuRG"
+  },
+  {
+    "name": "教父",
+    "year": 1972,
+    "area": "美剧",
+    "tags": [
+      "犯罪",
+      "剧情"
+    ],
+    "desc": "柯里昂家族的黑帮史诗开篇。",
+    "poster": "https://aka.doubaocdn.com/s/VQlXDHh1XF"
+  },
+  {
+    "name": "教父2",
+    "year": 1974,
+    "area": "美剧",
+    "tags": [
+      "犯罪",
+      "剧情"
+    ],
+    "desc": "新老两代教父的平行往事。",
+    "poster": "https://aka.doubaocdn.com/s/JdGOl22M8U"
+  },
+  {
+    "name": "美国往事",
+    "year": 1984,
+    "area": "美剧",
+    "tags": [
+      "犯罪",
+      "剧情"
+    ],
+    "desc": "纽约街头兄弟几十年恩怨人生。",
+    "poster": "https://aka.doubaocdn.com/s/LoPB2JOlmF"
+  },
+  {
+    "name": "西部往事",
+    "year": 1968,
+    "area": "欧剧",
+    "tags": [
+      "西部",
+      "剧情"
+    ],
+    "desc": "神秘口琴客与枪手的西部复仇。",
+    "poster": "https://aka.doubaocdn.com/s/srh1El10MH"
+  },
+  {
+    "name": "革命往事",
+    "year": 1971,
+    "area": "欧剧",
+    "tags": [
+      "战争",
+      "剧情"
+    ],
+    "desc": "墨西哥革命中的土匪与炸弹客。",
+    "poster": "https://aka.doubaocdn.com/s/4LVXNSRtL1"
+  },
+  {
+    "name": "偷自行车的人",
+    "year": 1948,
+    "area": "欧剧",
+    "tags": [
+      "剧情",
+      "家庭"
+    ],
+    "desc": "失业父亲为寻回被偷的自行车奔走罗马街头。",
+    "poster": "https://aka.doubaocdn.com/s/rkVX5xq1I6"
+  },
+  {
+    "name": "海边的曼彻斯特",
+    "year": 2016,
+    "area": "美剧",
+    "tags": [
+      "家庭",
+      "剧情"
+    ],
+    "desc": "背负创伤的男人回到故乡面对过往。",
+    "poster": "https://aka.doubaocdn.com/s/omWL2wE1yU"
+  },
+  {
+    "name": "罗生门",
+    "year": 1950,
+    "area": "日剧",
+    "tags": [
+      "悬疑",
+      "剧情"
+    ],
+    "desc": "同一桩命案众人各执一词，真相扑朔迷离。",
+    "poster": "https://aka.doubaocdn.com/s/uQL3Cve5AV"
+  },
+  {
+    "name": "生之欲",
+    "year": 1952,
+    "area": "日剧",
+    "tags": [
+      "剧情"
+    ],
+    "desc": "得知绝症后，老年公务员决心为市民做成一件事。",
+    "poster": "https://aka.doubaocdn.com/s/pQg82mv7Ya"
+  },
+  {
+    "name": "七武士",
+    "year": 1954,
+    "area": "日剧",
+    "tags": [
+      "剧情",
+      "动作",
+      "历史"
+    ],
+    "desc": "七名武士守护村庄抵御山贼。",
+    "poster": "https://aka.doubaocdn.com/s/9Jzk4UUeUf"
+  },
+  {
+    "name": "一 一",
+    "year": 2000,
+    "area": "华语",
+    "tags": [
+      "家庭",
+      "剧情",
+      "青春"
+    ],
+    "desc": "台北一家三代人的生老病死与人生况味。",
+    "poster": "https://aka.doubaocdn.com/s/BMPMj8l4p1"
+  },
+  {
+    "name": "寻梦环游记",
+    "year": 2017,
+    "area": "美剧",
+    "tags": [
+      "动画",
+      "家庭",
+      "音乐"
+    ],
+    "desc": "男孩在亡灵世界追寻音乐与家族记忆。",
+    "poster": "https://aka.doubaocdn.com/s/AUxhwD5t8B"
+  },
+  {
+    "name": "银翼杀手2049",
+    "year": 2017,
+    "area": "美剧",
+    "tags": [
+      "科幻",
+      "剧情"
+    ],
+    "desc": "新一代银翼杀手追查复制人秘密。",
+    "poster": "https://aka.doubaocdn.com/s/VaV7Osejev"
+  },
+  {
+    "name": "控方证人",
+    "year": 1957,
+    "area": "美剧",
+    "tags": [
+      "悬疑",
+      "剧情"
+    ],
+    "desc": "伦敦庭审中出乎意料的证人与反转。",
+    "poster": "https://aka.doubaocdn.com/s/3cnj8C0GGz"
+  },
+  {
+    "name": "黑客帝国1/2/3",
+    "year": 1999,
+    "area": "美剧",
+    "tags": [
+      "科幻",
+      "动作"
+    ],
+    "desc": "尼奥觉醒，对抗矩阵世界的三部曲。",
+    "poster": "https://aka.doubaocdn.com/s/TXXy9mIG31"
+  },
+  {
+    "name": "回到未来1",
+    "year": 1985,
+    "area": "美剧",
+    "tags": [
+      "科幻",
+      "喜剧"
+    ],
+    "desc": "高中生穿越回三十年前撮合父母。",
+    "poster": "https://aka.doubaocdn.com/s/Nh8yfUBbUZ"
+  },
+  {
+    "name": "回到未来2/3",
+    "year": 1989,
+    "area": "美剧",
+    "tags": [
+      "科幻",
+      "喜剧"
+    ],
+    "desc": "穿越时空的冒险续篇与西部终章。",
+    "poster": "https://aka.doubaocdn.com/s/VySW34XsrO"
+  },
+  {
+    "name": "荒野大镖客",
+    "year": 1964,
+    "area": "欧剧",
+    "tags": [
+      "西部",
+      "动作"
+    ],
+    "desc": "无名枪手周旋于两大家族之间。",
+    "poster": "https://aka.doubaocdn.com/s/ymwhPBt7Dr"
+  },
+  {
+    "name": "黄昏双镖客",
+    "year": 1965,
+    "area": "欧剧",
+    "tags": [
+      "西部",
+      "动作"
+    ],
+    "desc": "赏金猎人搭档追捕逃犯。",
+    "poster": "https://aka.doubaocdn.com/s/iOQ6UrRBoL"
+  },
+  {
+    "name": "黄金三镖客",
+    "year": 1966,
+    "area": "欧剧",
+    "tags": [
+      "西部",
+      "动作"
+    ],
+    "desc": "三人在内战乱世中争夺黄金。",
+    "poster": "https://aka.doubaocdn.com/s/y88rF60PPQ"
+  },
+  {
+    "name": "悲情城市",
+    "year": 1989,
+    "area": "华语",
+    "tags": [
+      "历史",
+      "剧情"
+    ],
+    "desc": "二二八事件中台湾一家人的时代悲歌。",
+    "poster": "https://aka.doubaocdn.com/s/KAJIkAskiT"
+  },
+  {
+    "name": "晚春",
+    "year": 1949,
+    "area": "日剧",
+    "tags": [
+      "家庭",
+      "剧情"
+    ],
+    "desc": "父女相依，女儿出嫁与父亲的孤独。",
+    "poster": "https://aka.doubaocdn.com/s/8ggp4w7TVn"
+  },
+  {
+    "name": "东京物语",
+    "year": 1953,
+    "area": "日剧",
+    "tags": [
+      "家庭",
+      "剧情"
+    ],
+    "desc": "老夫妇进城探望子女，看尽人情冷暖。",
+    "poster": "https://aka.doubaocdn.com/s/sfUz2JS8Ba"
+  },
+  {
+    "name": "美国精神病人",
+    "year": 2000,
+    "area": "美剧",
+    "tags": [
+      "惊悚",
+      "犯罪"
+    ],
+    "desc": "华尔街精英白天光鲜、夜晚连环杀人。",
+    "poster": "https://aka.doubaocdn.com/s/B0LiHr0KNa"
+  },
+  {
+    "name": "狗镇",
+    "year": 2003,
+    "area": "欧剧",
+    "tags": [
+      "剧情",
+      "惊悚"
+    ],
+    "desc": "小镇以“善意”之名对格蕾丝的集体欺凌。",
+    "poster": "https://aka.doubaocdn.com/s/5YRTFux8vK"
+  },
+  {
+    "name": "趣味游戏",
+    "year": 1997,
+    "area": "欧剧",
+    "tags": [
+      "惊悚"
+    ],
+    "desc": "两个青年闯入度假屋对一家人的残酷游戏。",
+    "poster": "https://aka.doubaocdn.com/s/bpwFVBWxu5"
+  },
+  {
+    "name": "奇爱博士",
+    "year": 1964,
+    "area": "美剧",
+    "tags": [
+      "喜剧",
+      "战争",
+      "剧情"
+    ],
+    "desc": "核按钮危机下的黑色政治讽刺。",
+    "poster": "https://aka.doubaocdn.com/s/8CXNvhrRjU"
+  },
+  {
+    "name": "发条橙",
+    "year": 1971,
+    "area": "欧剧",
+    "tags": [
+      "惊悚",
+      "犯罪",
+      "剧情"
+    ],
+    "desc": "暴力青年被改造实验，反讽自由与规训。",
+    "poster": "https://aka.doubaocdn.com/s/6slJeq1zEy"
+  },
+  {
+    "name": "活着",
+    "year": 1994,
+    "area": "国产",
+    "tags": [
+      "家庭",
+      "剧情",
+      "历史"
+    ],
+    "desc": "福贵一家在时代变迁中的苦难与坚韧。",
+    "poster": "https://aka.doubaocdn.com/s/XQtrxnxm8L"
+  },
+  {
+    "name": "茶馆",
+    "year": 1982,
+    "area": "国产",
+    "tags": [
+      "剧情",
+      "历史"
+    ],
+    "desc": "裕泰茶馆半个世纪的世态炎凉。",
+    "poster": "https://aka.doubaocdn.com/s/E2ODTLzCLC"
+  },
+  {
+    "name": "霸王别姬",
+    "year": 1993,
+    "area": "国产",
+    "tags": [
+      "爱情",
+      "剧情",
+      "历史"
+    ],
+    "desc": "程蝶衣与段小楼戏里戏外的一生纠葛。",
+    "poster": "https://aka.doubaocdn.com/s/AMwXbTXiZW"
+  },
+  {
+    "name": "小丑",
+    "year": 2019,
+    "area": "美剧",
+    "tags": [
+      "犯罪",
+      "惊悚",
+      "剧情"
+    ],
+    "desc": "亚瑟在哥谭的冷漠中一步步走向疯狂。",
+    "poster": "https://aka.doubaocdn.com/s/C898k2PqRW"
+  },
+  {
+    "name": "V字仇杀队",
+    "year": 2005,
+    "area": "美剧",
+    "tags": [
+      "科幻",
+      "动作",
+      "剧情"
+    ],
+    "desc": "面具人V对抗极权政府。",
+    "poster": "https://aka.doubaocdn.com/s/mwWQVBQqzW"
+  },
+  {
+    "name": "守望者",
+    "year": 2009,
+    "area": "美剧",
+    "tags": [
+      "科幻",
+      "动作"
+    ],
+    "desc": "超级英雄在冷战中走向末路。",
+    "poster": "https://aka.doubaocdn.com/s/eWT2uPyI2S"
+  },
+  {
+    "name": "蝙蝠侠：黑暗骑士",
+    "year": 2008,
+    "area": "美剧",
+    "tags": [
+      "动作",
+      "犯罪",
+      "悬疑"
+    ],
+    "desc": "蝙蝠侠与小丑的正邪对决。",
+    "poster": "https://aka.doubaocdn.com/s/m1aPtQZkFa"
+  },
+  {
+    "name": "燃烧",
+    "year": 2018,
+    "area": "韩剧",
+    "tags": [
+      "悬疑",
+      "爱情"
+    ],
+    "desc": "失业青年、神秘富二代与失踪少女的谜团。",
+    "poster": "https://aka.doubaocdn.com/s/qRImXEd1Sv"
+  },
+  {
+    "name": "杀人回忆",
+    "year": 2003,
+    "area": "韩剧",
+    "tags": [
+      "悬疑",
+      "犯罪"
+    ],
+    "desc": "华城连环命案中警探们无力的追查。",
+    "poster": "https://aka.doubaocdn.com/s/2NUqQqnZnx"
+  },
+  {
+    "name": "记忆碎片",
+    "year": 2000,
+    "area": "美剧",
+    "tags": [
+      "悬疑",
+      "犯罪"
+    ],
+    "desc": "只有短期记忆的男人用纹身追查杀妻凶手。",
+    "poster": "https://aka.doubaocdn.com/s/OTSiUOAUkt"
+  },
+  {
+    "name": "惊魂记",
+    "year": 1960,
+    "area": "美剧",
+    "tags": [
+      "惊悚",
+      "悬疑"
+    ],
+    "desc": "汽车旅馆浴室里的经典惊悚时刻。",
+    "poster": "https://aka.doubaocdn.com/s/yrFSb7xZAP"
+  },
+  {
+    "name": "迷魂记",
+    "year": 1958,
+    "area": "美剧",
+    "tags": [
+      "悬疑",
+      "爱情"
+    ],
+    "desc": "恐高的侦探陷入迷局与执念。",
+    "poster": "https://aka.doubaocdn.com/s/sKuOENVr8s"
+  },
+  {
+    "name": "喜剧之王",
+    "year": 1999,
+    "area": "港剧",
+    "tags": [
+      "喜剧",
+      "爱情",
+      "青春"
+    ],
+    "desc": "跑龙套的尹天仇对表演的执着与爱情。",
+    "poster": "https://aka.doubaocdn.com/s/tbVxlz7Lh3"
+  },
+  {
+    "name": "功夫",
+    "year": 2004,
+    "area": "港剧",
+    "tags": [
+      "喜剧",
+      "动作"
+    ],
+    "desc": "街头混混在猪笼城寨觉醒武学天赋。",
+    "poster": "https://aka.doubaocdn.com/s/v4ycp3gTwg"
+  },
+  {
+    "name": "让子弹飞",
+    "year": 2010,
+    "area": "国产",
+    "tags": [
+      "剧情",
+      "喜剧",
+      "动作"
+    ],
+    "desc": "张麻子与黄四郎的鹅城对决。",
+    "poster": "https://aka.doubaocdn.com/s/Mpnz5V3V43"
+  },
+  {
+    "name": "鬼子来了",
+    "year": 2000,
+    "area": "国产",
+    "tags": [
+      "战争",
+      "剧情"
+    ],
+    "desc": "挂甲台村民与日军俘虏的荒诞生存。",
+    "poster": "https://aka.doubaocdn.com/s/FsDGfjPHH7"
+  },
+  {
+    "name": "七宗罪",
+    "year": 1995,
+    "area": "美剧",
+    "tags": [
+      "悬疑",
+      "犯罪"
+    ],
+    "desc": "两名警探追查以七宗罪为蓝本的连环凶手。",
+    "poster": "https://aka.doubaocdn.com/s/mVnRxe9L1n"
+  },
+  {
+    "name": "心灵奇旅",
+    "year": 2020,
+    "area": "美剧",
+    "tags": [
+      "动画",
+      "音乐",
+      "温情"
+    ],
+    "desc": "爵士乐手与灵魂22号寻找生活的火花。",
+    "poster": "https://aka.doubaocdn.com/s/dT81IG44Vo"
+  },
+  {
+    "name": "寄生虫",
+    "year": 2019,
+    "area": "韩剧",
+    "tags": [
+      "剧情",
+      "惊悚",
+      "家庭"
+    ],
+    "desc": "底层家庭寄生上流生活的黑色寓言。",
+    "poster": "https://aka.doubaocdn.com/s/mN2SDrNQJR"
+  }
+]
